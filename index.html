@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Demo - TTS Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-weight: 400;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .sample-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sample-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .transcript {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+            font-family: 'Segoe UI', sans-serif;
+            direction: ltr;
+        }
+
+        .audio-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e8eaed;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .audio-player:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .provider-label {
+            min-width: 120px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .indian-provider {
+            color: #e74c3c;
+        }
+
+        .our-provider {
+            color: #27ae60;
+        }
+
+        audio {
+            flex: 1;
+            height: 40px;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #f8f9fa;
+        }
+
+        audio::-webkit-media-controls-play-button {
+            background-color: #3498db;
+            border-radius: 50%;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #bdc3c7, transparent);
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .sample-card {
+                padding: 20px;
+            }
+
+            .provider-label {
+                min-width: 100px;
+                font-size: 0.8rem;
+            }
+
+            .audio-player {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .provider-label {
+                text-align: center;
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .transcript {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+
+            .audio-player {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Voice TTS Demo</h1>
+            <p class="subtitle">Comparing Voice Quality: Indian TTS Provider vs Our Solution</p>
+        </header>
+
+        <div class="demo-grid">
+            <!-- Sample 1: Phone Battery -->
+            <div class="sample-card">
+                <div class="transcript">
+                    माँ, फोन चार्जर कहीं दिख रहा है क्या, मेरी बैटरी बिल्कुल खत्म होने वाली है।
+                </div>
+                
+                <div class="audio-stack">
+                    <div class="audio-player">
+                        <span class="provider-label indian-provider">Indian TTS</span>
+                        <audio controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dq9pjyqky/video/upload/v1754047769/sar_maa_phone_battery_pof5gg.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="audio-player">
+                        <span class="provider-label our-provider">Our TTS</span>
+                        <audio controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dq9pjyqky/video/upload/v1754047769/maa_phone_battery_sib7tg.mp3" type="audio/mp3">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample 2: Film Plan -->
+            <div class="sample-card">
+                <div class="transcript">
+                    भाई, अगर कल आठ बजे तक रिपोर्ट भेज दे, तो शनिवार को हम फिल्म प्लान कर सकते हैं।
+                </div>
+                
+                <div class="audio-stack">
+                    <div class="audio-player">
+                        <span class="provider-label indian-provider">Indian TTS</span>
+                        <audio controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dq9pjyqky/video/upload/v1754047769/sar_film_plan_rwci2e.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="audio-player">
+                        <span class="provider-label our-provider">Our TTS</span>
+                        <audio controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dq9pjyqky/video/upload/v1754047768/film_plan_jrwmfm.mp3" type="audio/mp3">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample 3: Uncle Sugar -->
+            <div class="sample-card">
+                <div class="transcript">
+                    देखो अंकल, दवाई रोज़ खाना मत भूलियेगा, वरना शुगर फिर बढ़ जाएगी।
+                </div>
+                
+                <div class="audio-stack">
+                    <div class="audio-player">
+                        <span class="provider-label indian-provider">Indian TTS</span>
+                        <audio controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dq9pjyqky/video/upload/v1754047769/sar_uncle_sugar_oj4lwj.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <div class="divider"></div>
+                    
+                    <div class="audio-player">
+                        <span class="provider-label our-provider">Our TTS</span>
+                        <audio controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dq9pjyqky/video/upload/v1754047768/generated_audio_fixed_o3ckjb.wav" type="audio/wav">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pause all other audio players when one starts playing
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioElements = document.querySelectorAll('audio');
+            
+            audioElements.forEach(audio => {
+                audio.addEventListener('play', function() {
+                    audioElements.forEach(otherAudio => {
+                        if (otherAudio !== audio) {
+                            otherAudio.pause();
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
